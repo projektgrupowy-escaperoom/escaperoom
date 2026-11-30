@@ -17,7 +17,11 @@ function Room1Game({ onEnterNextRoom, onRestart }) {
         <div className={`lab1 ${dnd.trwa ? 'is-dragging' : ''}`}>
             <div className="lab1-frame">
                 <Room1Hud room={room} dnd={dnd} />
-                <Room1Scene room={room} dnd={dnd} />
+                <Room1Scene
+                    room={room}
+                    dnd={dnd}
+                    onEnterNextRoom={onEnterNextRoom}
+                />
                 <MessageBar tekst={room.komunikat} />
             </div>
 

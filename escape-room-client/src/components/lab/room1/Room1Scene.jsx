@@ -37,16 +37,15 @@ function Tlo({ src, alt, wariant }) {
 }
 
 // US-08: Ukończenie pokoju pomieszczenie 1 labolatorium -> jasnoniebieskie kółko w otwartych drzwiach
-function Wyjscie({ srodek, room }) {
-    const [x, y] = srodek
+function Wyjscie({ rect, onEnterNextRoom }) {
     return (
         <button
             type="button"
-            className="lab1-exit"
-            style={{ left: `${x}%`, top: `${y}%` }}
+            className="lab1-exit-handle"
+            style={pozycja(rect)}
             aria-label="Przejdź do kolejnego pomieszczenia"
             title="Przejdź dalej"
-            onClick={() => room.kliknij('wyjscie')}
+            onClick={() => onEnterNextRoom?.()}
         />
     )
 }
@@ -118,8 +117,7 @@ function WidokPokoj({ room, dnd }) {
                 dnd={dnd}
                 className={drzwiOtwarte ? 'lab1-door-open' : ''}
             />
-            {/* US-08: Ukończenie pokoju pomieszczenie 1 labolatorium -> wyjście w widoku głównym */}
-            {drzwiOtwarte && <Wyjscie srodek={u.wyjscie} room={room} />}
+
         </>
     )
 }
@@ -170,7 +168,7 @@ function WidokStol({ room, dnd }) {
 }
 
 // US-06: Rozwiązywanie zagadek pomieszczenie 1 labolatorium -> zbliżenie drzwi: zamek szyfrowy i zawór
-function WidokDrzwi({ room, dnd }) {
+function WidokDrzwi({ room, dnd, onEnterNextRoom }) {
     const { stan, drzwiOtwarte } = room
     const u = UKLAD.drzwi
 
@@ -204,9 +202,20 @@ function WidokDrzwi({ room, dnd }) {
                 dnd={dnd}
                 className="lab1-round"
             />
-            {!drzwiOtwarte && <Hotspot id="klamka" rect={u.klamka} label="Klamka drzwi" room={room} dnd={dnd} />}
-            {/* US-08: Ukończenie pokoju pomieszczenie 1 labolatorium -> wyjście w zbliżeniu drzwi */}
-            {drzwiOtwarte && <Wyjscie srodek={u.wyjscie} room={room} />}
+            {drzwiOtwarte ? (
+                <Wyjscie
+                    rect={u.klamka}
+                    onEnterNextRoom={onEnterNextRoom}
+                />
+            ) : (
+                <Hotspot
+                    id="klamka"
+                    rect={u.klamka}
+                    label="Klamka drzwi"
+                    room={room}
+                    dnd={dnd}
+                />
+            )}
 
             <Wroc room={room} />
         </>
@@ -247,11 +256,16 @@ function WidokSkrzynka({ room, dnd }) {
 
 const WIDOKI = { pokoj: WidokPokoj, stol: WidokStol, drzwi: WidokDrzwi, skrzynka: WidokSkrzynka }
 
-export function Room1Scene({ room, dnd }) {
+export function Room1Scene({ room, dnd, onEnterNextRoom }) {
     const Widok = WIDOKI[room.widok] ?? WidokPokoj
+
     return (
         <div className={`lab1-stage lab1-stage--${room.widok} ${dnd.trwa ? 'is-dragging' : ''} ${room.wybrany ? 'is-aiming' : ''}`}>
-            <Widok room={room} dnd={dnd} />
+            <Widok
+                room={room}
+                dnd={dnd}
+                onEnterNextRoom={onEnterNextRoom}
+            />
         </div>
     )
 }

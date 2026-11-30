@@ -1013,3 +1013,19 @@ body:has(.lab1) {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+.lab1-exit-handle {
+    position: absolute;
+    z-index: 20;
+    padding: 0;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+}
+
+    .lab1-exit-handle:hover {
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.12);
+        border-radius: 12px;
+    }

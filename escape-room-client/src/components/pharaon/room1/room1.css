@@ -1,0 +1,105 @@
+.room1-scene {
+    position: absolute;
+    inset: 0;
+}
+
+    .room1-scene .game-main-image {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        z-index: 0;
+    }
+
+    .room1-scene .game-interactive-object {
+        cursor: pointer;
+        z-index: 5;
+    }
+
+    .room1-scene .game-scroll-object {
+        left: 21%;
+        top: 88%;
+        width: 13%;
+        height: 10%;
+    }
+
+    .room1-scene .game-anubis-object {
+        position: absolute;
+        left: 24.5%;
+        top: 22%;
+        width: 8%;
+        height: 32%;
+        border: none;
+        outline: none;
+        background: transparent;
+    }
+
+    .room1-scene .game-hieroglyphs-object {
+        position: absolute;
+        left: 82%;
+        top: 8%;
+        width: 17%;
+        height: 45%;
+        border: none;
+        outline: none;
+        background: transparent;
+        z-index: 5;
+    }
+
+    .room1-scene .game-sarcophagus-object {
+        position: absolute;
+        left: 35.5%;
+        top: 38%;
+        width: 33%;
+        height: 25%;
+        border: none;
+        outline: none;
+        background: transparent;
+    }
+
+    .room1-scene .game-gate-object {
+        position: absolute;
+        left: 32.5%;
+        top: 15%;
+        width: 11%;
+        height: 22%;
+        border: none;
+        outline: none;
+        background: transparent;
+    }
+
+    .room1-scene .game-object-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 16px 0;
+    }
+
+        .room1-scene .game-object-image img {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            max-height: 380px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+    .room1-scene .game-passage-button {
+        position: absolute;
+        left: 38%;
+        top: 39%;
+        width: 16px;
+        height: 16px;
+        border: 1px solid #fff1b8;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff6c9, #d4a23a 60%, #7a5514);
+        box-shadow: 0 0 10px #ffcd5a;
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 6;
+    }
