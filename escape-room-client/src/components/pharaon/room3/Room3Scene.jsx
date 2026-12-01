@@ -1,4 +1,3 @@
-
 import { OBRAZY } from './data'
 
 export default function Room3Scene({
@@ -16,63 +15,62 @@ export default function Room3Scene({
                 alt="Komnata Zapomnianych Strażników"
             />
 
-            {/* Papirus przy mumii */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-mummy-papyrus"
                 onClick={znajdzZwoj}
                 aria-label="Papirus przy mumii"
+                title="Otwórz papirus z alfabetem"
             />
 
-            {/* Cztery głowy strażników */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-guardians"
                 onClick={() => openPanel('guardians')}
                 aria-label="Posągi czterech strażników"
+                title="Ułóż strażników"
             />
 
-            {/* Papirus na stole - podróż strażnika */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-scroll-one"
                 onClick={() => openPanel('papyrusTravel')}
                 aria-label="Papirus z opisem podróży"
+                title="Przeczytaj papirus"
             />
 
-            {/* Papirus historyczny */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-scroll-two"
                 onClick={() => openPanel('papyrusHistory')}
                 aria-label="Papirus historyczny"
+                title="Przeczytaj kroniki"
             />
 
-            {/* Mapa */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-map"
                 onClick={() => openPanel('map')}
                 aria-label="Mapa komnaty"
+                title="Otwórz mapę"
             />
 
-            {/* Uszkodzony papirus */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-scroll-three"
                 onClick={() => openPanel('papyrusDamaged')}
                 aria-label="Uszkodzony papirus"
+                title="Obejrzyj uszkodzony papirus"
             />
 
-            {/* Notatki badacza */}
             <button
                 type="button"
                 className="game-r3-hotspot r3-scroll-four"
                 onClick={() => openPanel('papyrusNotes')}
                 aria-label="Notatki badacza"
+                title="Przeczytaj notatki badacza"
             />
 
-            {/* Ukryta zagadka pojawia się po rozwiązaniu pierwszej */}
             {straznicyOdkryci && (
                 <>
                     <div className="r3-wall-opening">
@@ -84,17 +82,18 @@ export default function Room3Scene({
                         className="game-r3-hotspot r3-hidden-riddle"
                         onClick={() => openPanel('sphinx')}
                         aria-label="Zagadka Sfinksa"
+                        title="Otwórz zagadkę Sfinksa"
                     />
                 </>
             )}
 
-            {/* Drzwi można otworzyć dopiero po zdobyciu kluczy */}
             {kluczeZdobyte && (
                 <button
                     type="button"
                     className="game-r3-hotspot r3-door"
                     onClick={() => openPanel('doors')}
                     aria-label="Brama czterech strażników"
+                    title="Otwórz mechanizm drzwi"
                 />
             )}
 
