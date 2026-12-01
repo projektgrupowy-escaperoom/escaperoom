@@ -43,10 +43,6 @@ export default function Room3({ onNextRoom }) {
         </main>
     ) : (
         <main className="room3-page">
-            <div className="room3-header">
-                <h1>Komnata Zapomnianych Strażników</h1>
-            </div>
-
             <Room3Scene
                 openPanel={room.openPanel}
                 znajdzZwoj={room.znajdzZwoj}
