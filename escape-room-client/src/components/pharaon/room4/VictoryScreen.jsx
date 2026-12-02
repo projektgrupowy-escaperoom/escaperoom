@@ -1,5 +1,5 @@
 
-
+import { Link } from 'react-router-dom'
 export default function VictoryScreen() {
 
 
@@ -28,7 +28,12 @@ export default function VictoryScreen() {
                         </strong>
                     </p>
 
-
+                    <Link
+                        to="/"
+                        className="r4-action-button r4-home-button"
+                    >
+                        Wróć na stronę główną
+                    </Link>
                     
 
                 </div>

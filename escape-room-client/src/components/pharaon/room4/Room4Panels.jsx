@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import {
     HISTORIA,
     OBELISKI,
@@ -7,7 +7,29 @@ import {
     PLANSZA_SWIATLA,
     INSKRYPCJA_PIECZECI,
 } from './data'
+function Hint({ children }) {
+    const [visible, setVisible] = useState(false)
 
+    return (
+        <div className="r4-hint-wrapper">
+            <button
+                type="button"
+                className="r4-hint-button"
+                onClick={() => setVisible((current) => !current)}
+                aria-expanded={visible}
+            >
+                {visible ? 'Ukryj podpowiedź' : 'Pokaż podpowiedź'}
+            </button>
+
+            {visible && (
+                <div className="r4-hint-box" role="note">
+                    <strong>Wskazówka</strong>
+                    <p>{children}</p>
+                </div>
+            )}
+        </div>
+    )
+}
 export default function Room4Panels({
     activePanel,
     closePanel,
@@ -92,7 +114,13 @@ export default function Room4Panels({
                             Ustaw etapy podróży Ra w prawidłowej kolejności.
                             Kliknij dwa obeliski, aby zamienić je miejscami.
                         </p>
-
+                        <Hint>
+                            Podróż Słońca rozpoczyna się o świcie,
+                            gdy pojawia się skarabeusz Chepri.
+                            W południe czuwa Horus, następnie
+                            przychodzi baran symbolizujący zachód.
+                            Na końcu pojawia się Apopis, zwiastujący noc.
+                        </Hint>
                         <div className="r4-obelisks-grid">
                             {kolejnosc.map((id, index) => {
                                 const obelisk = znajdzObelisk(id)
@@ -154,6 +182,14 @@ export default function Room4Panels({
                             promień światła do tarczy Ra.
                             Kamienne bloki zatrzymują światło.
                         </p>
+                        <Hint>
+                            Promień musi najpierw skierować się w górę,
+                            potem w prawo, w dół, w lewo i ponownie
+                            w górę. Następnie powinien skręcić
+                            w prawo i na końcu opaść na tarczę Ra.
+                            Każde lustro może mieć ustawienie
+                            / albo \.
+                        </Hint>
 
                         <div className="r4-light-board">
                             <svg
@@ -260,6 +296,13 @@ export default function Room4Panels({
                             w sanktuarium, a następnie połącz je
                             na kamiennym ołtarzu.
                         </p>
+                        <Hint>
+                            Pierwszy symbol oznacza życie wieczne —
+                            to Ankh. Drugi symbolizuje odrodzenie
+                            Słońca — skarabeusz. Ostatni to
+                            Oko Horusa, które strzeże faraona.
+                            Ułóż fragmenty właśnie w tej kolejności.
+                        </Hint>
 
                         <div className="r4-fragments-grid">
                             {FRAGMENTY_PIECZECI.map((fragment) => {

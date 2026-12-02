@@ -31,13 +31,7 @@ export default function Room4({ onFinish }) {
         </main>
     ) : (
         <main className="room4-page">
-            <header className="room4-header">
-                <h1>{NAZWA_KOMNATY}</h1>
-                <p>
-                    Przywróć światło Ra i otwórz ostatnią
-                    bramę prowadzącą na wolność.
-                </p>
-            </header>
+            
 
             <Room4Scene
                 {...room}
