@@ -9,6 +9,9 @@ import Login from './pages/Login'
 import Game from './pages/Game'
 // US 06: Gra faraona (pokój 2)
 import Pharaon from './components/pharaon'
+// US-06: Rozwiązywanie zagadek pomieszczenie 1 labolatorium -> Klatka Reakcyjna
+import LabRoom1 from './components/lab/room1'
+import LaboratoryGame from './components/lab/LaboratoryGame'
 import './App.css'
 
 
@@ -142,6 +145,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/rooms" element={<Rooms />} />
                 <Route path="/rooms/:id" element={<RoomDetails />} />
+                { }
+                <Route path="/game/1" element={<LaboratoryGame />} />
                 <Route
                     path="/game/:id"
                     element={<Game renderPharaon={(props) => <Pharaon {...props} />} />}

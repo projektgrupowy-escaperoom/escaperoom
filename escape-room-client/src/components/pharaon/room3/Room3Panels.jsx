@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import {
     SZYFR,
     STRAZNICY,
@@ -7,29 +7,47 @@ import {
     KLUCZE,
 } from './data'
 
+function Hint({ children }) {
+    const [visible, setVisible] = useState(false)
+
+    return (
+        <div className="r3-hint-wrapper">
+            <button
+                type="button"
+                className="r3-hint-button"
+                onClick={() => setVisible((current) => !current)}
+                aria-expanded={visible}
+            >
+                {visible ? 'Ukryj podpowiedź' : 'Pokaż podpowiedź'}
+            </button>
+
+            {visible && (
+                <div className="r3-hint-box" role="note">
+                    <span className="r3-hint-title">Wskazówka</span>
+                    <p>{children}</p>
+                </div>
+            )}
+        </div>
+    )
+}
+
 export default function Room3Panels({
     activePanel,
     closePanel,
     openPanel,
     komunikat,
-
     znalezionoZwoj,
-    znajdzZwoj,
-
     kolejnosc,
     wybranaPozycja,
     kliknijStraznika,
     sprawdzStraznikow,
     straznicyOdkryci,
-
     wybraneZnaki,
     wybierzZnak,
     usunZnak,
     wyczyscZnaki,
     sprawdzSfinksa,
-
     kluczeZdobyte,
-
     wybranaLitera,
     wybierzLitera,
     wybranyKlucz,
@@ -47,7 +65,6 @@ export default function Room3Panels({
 
     const renderGuardianImage = (id, className) => {
         const guardian = getGuardian(id)
-
         if (!guardian) return null
 
         return (
@@ -62,7 +79,7 @@ export default function Room3Panels({
     const renderPapyrus = (title, content) => (
         <div className="r3-panel-content">
             <h2>{title}</h2>
-            <div className="r3-papyrus-text">{content}</div>
+            <div className="r3-papyrus-text">{content || 'Tekst papirusu jest nieczytelny.'}</div>
         </div>
     )
 
@@ -93,6 +110,11 @@ export default function Room3Panels({
                 Wskazówki znajdziesz na papirusach i mapie.
             </p>
 
+            <Hint>
+                Legenda i kierunki na mapie wskażą ci kolejność. Zacznij od
+                Południa, następnie przejdź na Zachód, Północ i na końcu Wschód.
+            </Hint>
+
             <div className="r3-guardians-grid">
                 {kolejnosc.map((id, index) => {
                     const guardian = getGuardian(id)
@@ -109,9 +131,7 @@ export default function Room3Panels({
                             disabled={straznicyOdkryci}
                         >
                             <span>Pozycja {index + 1}</span>
-
                             {renderGuardianImage(id, 'r3-guardian-image')}
-
                             <strong>{guardian?.nazwa}</strong>
                         </button>
                     )
@@ -127,6 +147,7 @@ export default function Room3Panels({
                 type="button"
                 className="r3-action-button"
                 onClick={sprawdzStraznikow}
+                disabled={straznicyOdkryci}
             >
                 Sprawdź ustawienie
             </button>
@@ -136,9 +157,7 @@ export default function Room3Panels({
     const renderMap = () => (
         <div className="r3-panel-content">
             <h2>Mapa komnaty</h2>
-            <p>
-                Cztery strony świata oznaczono symbolami strażników.
-            </p>
+            <p>Cztery strony świata oznaczono symbolami strażników.</p>
 
             <div className="r3-map-grid">
                 {MAPA_KIERUNKOW.map((element) => {
@@ -147,12 +166,7 @@ export default function Room3Panels({
                     return (
                         <div className="r3-map-item" key={element.kierunek}>
                             <strong>{element.kierunek}</strong>
-
-                            {renderGuardianImage(
-                                element.symbol,
-                                'r3-direction-symbol'
-                            )}
-
+                            {renderGuardianImage(element.symbol, 'r3-direction-symbol')}
                             <span>{guardian?.nazwa}</span>
                         </div>
                     )
@@ -176,6 +190,12 @@ export default function Room3Panels({
                 Skorzystaj z alfabetu na papirusie.
             </p>
 
+            <Hint>
+                Odpowiedzią jest słowo HUMAN (człowiek). Zapisz je po kolei,
+                zamieniając każdą literę na odpowiadający jej znak z alfabetu
+                znajdującego się na zwoju.
+            </Hint>
+
             {znalezionoZwoj ? (
                 <button
                     type="button"
@@ -185,9 +205,7 @@ export default function Room3Panels({
                     Otwórz alfabet
                 </button>
             ) : (
-                <p>
-                    Nie masz jeszcze alfabetu. 
-                </p>
+                <p>Nie masz jeszcze alfabetu. Znajdź papirus przy mumii.</p>
             )}
 
             <div className="r3-answer-slots">
@@ -198,6 +216,7 @@ export default function Room3Panels({
                         key={index}
                         onClick={() => usunZnak(index)}
                         title="Usuń znak"
+                        aria-label={`Usuń znak z pozycji ${index + 1}`}
                     >
                         {wybraneZnaki[index] || '_'}
                     </button>
@@ -211,6 +230,8 @@ export default function Room3Panels({
                         key={element.litera}
                         onClick={() => wybierzZnak(element.znak)}
                         disabled={wybraneZnaki.length >= 5}
+                        title={`Litera ${element.litera}`}
+                        aria-label={`Wybierz hieroglif odpowiadający literze ${element.litera}`}
                     >
                         {element.znak}
                     </button>
@@ -234,29 +255,20 @@ export default function Room3Panels({
                 Sprawdź odpowiedź
             </button>
         </div>
-    );
+    )
 
     const renderKeys = () => (
         <div className="r3-panel-content">
             <h2>Odnalezione klucze</h2>
-
             <p>
-                W skrytce znajdowały się cztery klucze.
-                Każdy wykonano z innego metalu i ozdobiono symbolem
-                jednego ze strażników.
+                W skrytce znajdowały się cztery klucze. Każdy wykonano z innego
+                metalu i ozdobiono symbolem jednego ze strażników.
             </p>
 
             <div className="r3-keys-grid">
                 {KLUCZE.map((klucz) => (
-                    <div
-                        className={`r3-found-key ${klucz.kolor}`}
-                        key={klucz.id}
-                    >
-                        {renderGuardianImage(
-                            klucz.symbol,
-                            'r3-key-symbol'
-                        )}
-
+                    <div className={`r3-found-key ${klucz.kolor}`} key={klucz.id}>
+                        {renderGuardianImage(klucz.symbol, 'r3-key-symbol')}
                         <strong>{klucz.nazwa}</strong>
                     </div>
                 ))}
@@ -272,10 +284,13 @@ export default function Room3Panels({
     const renderDoors = () => (
         <div className="r3-panel-content">
             <h2>Brama czterech strażników</h2>
-            <p>
-                Wybierz literę zamka, a następnie klucz,
-                który do niego pasuje.
-            </p>
+            <p>Wybierz literę zamka, a następnie klucz, który do niego pasuje.</p>
+
+            <Hint>
+                Rysunki na mapie wskazują kierunki. Wykorzystaj pierwsze litery
+                ich angielskich nazw: North, East, South i West. Dopasuj je do
+                symboli strażników widocznych na kluczach.
+            </Hint>
 
             <div className="r3-locks-grid">
                 {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((litera) => (
@@ -289,6 +304,7 @@ export default function Room3Panels({
                         ].join(' ')}
                         onClick={() => wybierzLitera(litera)}
                         disabled={otwarteZamki.includes(litera)}
+                        aria-label={`Zamek ${litera}${otwarteZamki.includes(litera) ? ', otwarty' : ''}`}
                     >
                         {litera}
                     </button>
@@ -305,21 +321,14 @@ export default function Room3Panels({
                         className={[
                             'r3-key-option',
                             wybranyKlucz === klucz.id ? 'selected' : '',
+                            klucz.kolor,
                         ].join(' ')}
                         onClick={() => wybierzKlucz(klucz.id)}
                         disabled={uzyteKlucze.includes(klucz.id)}
                     >
-                        {renderGuardianImage(
-                            klucz.symbol,
-                            'r3-key-symbol'
-                        )}
-
+                        {renderGuardianImage(klucz.symbol, 'r3-key-symbol')}
                         <span>{klucz.nazwa}</span>
-                        <small>
-                            {uzyteKlucze.includes(klucz.id)
-                                ? 'Użyty'
-                                : 'Dostępny'}
-                        </small>
+                        <small>{uzyteKlucze.includes(klucz.id) ? 'Użyty' : 'Dostępny'}</small>
                     </button>
                 ))}
             </div>
@@ -338,33 +347,20 @@ export default function Room3Panels({
             </p>
 
             {bramaOtwarta && (
-                <>
-                    {/* TODO: Podłączyć obsługę kliknięcia, która uruchomi
-            komponent przejścia do Komnaty 4. */}
-
-
-                    <button
-                        type="button"
-                        className="r3-action-button"
-                        onClick={przejdzDalej}
-                    >
-                        Przejdź do kolejnej komnaty
-                    </button>
-
-                </>
+                <button
+                    type="button"
+                    className="r3-action-button r3-next-room-button"
+                    onClick={przejdzDalej}
+                >
+                    Przejdź do kolejnej komnaty
+                </button>
             )}
         </div>
     )
 
     return (
-        <div
-            className="r3-panel-overlay"
-            onClick={closePanel}
-        >
-            <div
-                className="r3-panel"
-                onClick={(event) => event.stopPropagation()}
-            >
+        <div className="r3-panel-overlay" onClick={closePanel}>
+            <div className="r3-panel" onClick={(event) => event.stopPropagation()}>
                 <button
                     type="button"
                     className="r3-panel-close"
@@ -374,46 +370,29 @@ export default function Room3Panels({
                     ×
                 </button>
 
-                {komunikat && (
-                    <p className="r3-message">{komunikat}</p>
-                )}
+                {komunikat && <p className="r3-message">{komunikat}</p>}
 
                 {activePanel === 'cipher' && renderCipher()}
-
-                {activePanel === 'papyrusTravel' &&
-                    renderPapyrus('Przepowiednia o czterech podróżach Ra', TEKSTY.papirusDroga)}
-
-                {activePanel === 'papyrusHistory' &&
-                    renderPapyrus('Kroniki królewskiego grobowca', TEKSTY.papirusHistoria)}
-
-                {activePanel === 'papyrusDamaged' &&
-                    renderPapyrus('Uszkodzony papirus', TEKSTY.papirusUszkodzony)}
-
-                {activePanel === 'papyrusNotes' &&
-                    renderPapyrus('Notatki badacza', TEKSTY.papirusNotatki)}
-
+                {activePanel === 'papyrusTravel' && renderPapyrus('Przepowiednia o czterech podróżach Ra', TEKSTY.papirusDroga)}
+                {activePanel === 'papyrusHistory' && renderPapyrus('Kroniki królewskiego grobowca', TEKSTY.papirusHistoria)}
+                {activePanel === 'papyrusDamaged' && renderPapyrus('Uszkodzony papirus', TEKSTY.papirusUszkodzony)}
+                {activePanel === 'papyrusNotes' && renderPapyrus('Notatki badacza', TEKSTY.papirusNotatki)}
                 {activePanel === 'map' && renderMap()}
-
                 {activePanel === 'guardians' && renderGuardians()}
 
                 {activePanel === 'wallOpened' && (
                     <div className="r3-panel-content">
                         <h2>Ukryte przejście</h2>
-                        <p>
-                            Kamienna ściana powoli przesunęła się,
-                            odsłaniając ukrytą część komnaty.
-                        </p>
-                        <p>
-                            Na ścianie pojawiła się zagadka Sfinksa.
-                            Odpowiedź należy zapisać za pomocą pięciu hieroglifów.
-                        </p>
+                        <p>Kamienna ściana powoli przesunęła się, odsłaniając ukrytą część komnaty.</p>
+                        <p>Na ścianie pojawiła się zagadka Sfinksa. Odpowiedź należy zapisać za pomocą pięciu hieroglifów.</p>
+                        <button type="button" className="r3-action-button" onClick={() => openPanel('sphinx')}>
+                            Przejdź do zagadki
+                        </button>
                     </div>
                 )}
 
                 {activePanel === 'sphinx' && renderSphinx()}
-
                 {activePanel === 'keysFound' && renderKeys()}
-
                 {activePanel === 'doors' && renderDoors()}
             </div>
         </div>
