@@ -25,12 +25,6 @@
     margin-left: 8px;
 }
 
-/* złote koło ołtarza Maat po lewej stronie komnaty */
-.game-anubis-room ~ .game-maat-button {
-    left: 4%;
-    top: 58%;
-}
-
 /* animowany ogień na zapalonych pochodniach (pozycja, skala i opóźnienie w POCHODNIE w data.js) */
 .torch-fire-room2 {
     z-index: 5;
@@ -48,12 +42,6 @@
     box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
     transform: translateY(2px);
     cursor: default;
-}
-
-/* złote koło prowadzące do serca po prawej stronie komnaty */
-.game-anubis-room ~ .game-heart-button {
-    left: 94%;
-    top: 58%;
 }
 
 /* widok serca za kratą z klikalnymi otworami */
@@ -82,8 +70,185 @@
     height: 50%;
 }
 
-/* PRZEJŚCIE DO POMIESZCZENIA 3 -> złote koło w otwartych drzwiach za posągiem Anubisa */
-.game-anubis-room ~ .game-room3-button {
-    left: 63.5%;
-    top: 46%;
+/* ===== Podpowiedzi: złota ramka na hover + przycisk "Podpowiedź?" (HintSpot.jsx) ===== */
+
+.r2-hint-spot {
+    position: absolute;
+    z-index: 6;
+    pointer-events: auto;
+}
+
+    .r2-hint-spot.is-active {
+        z-index: 8;
+    }
+
+    /* prostokątna złota ramka dopasowana do klikalnego obszaru */
+    .r2-hint-spot::after {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border: 2px solid #ffd700;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.85), inset 0 0 6px rgba(212, 175, 55, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+    }
+
+    .r2-hint-spot.is-active::after {
+        opacity: 1;
+    }
+
+    /* klikalny obszar wypełnia cały kontener */
+    .r2-hint-spot > .game-c2-spot {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+
+/* złote koło 16×16 px (styl .game-passage-button z game.css) */
+.r2-hint-passage {
+    width: 16px;
+    height: 16px;
+}
+
+    .r2-hint-passage > .game-passage-button {
+        left: 0;
+        top: 0;
+    }
+
+    .r2-hint-passage::after {
+        inset: -5px;
+    }
+
+/* element w treści okna (bloki ołtarza Maat) */
+.r2-hint-spot.r2-hint-inline {
+    position: relative;
+    display: inline-block;
+    margin: 8px 8px 0 0;
+}
+
+/* kotwica przycisku: padding zamiast odstępu, więc kursor nie opuszcza kontenera w drodze do przycisku */
+.r2-hint-anchor {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+
+.r2-hint-spot.is-active > .r2-hint-anchor {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.r2-hint-right > .r2-hint-anchor {
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-left: 10px;
+}
+
+.r2-hint-left > .r2-hint-anchor {
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-right: 10px;
+}
+
+.r2-hint-below > .r2-hint-anchor {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-top: 10px;
+}
+
+.r2-hint-above > .r2-hint-anchor {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-bottom: 10px;
+}
+
+.r2-hint-button {
+    white-space: nowrap;
+    padding: 5px 10px;
+    border: 1px solid #d4af37;
+    border-radius: 0;
+    background: linear-gradient(180deg, #8a642e, #4e391f);
+    color: #fff2d5;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+    /* złota ramka także na samym przycisku podpowiedzi */
+    .r2-hint-button:hover,
+    .r2-hint-button:focus-visible {
+        background: linear-gradient(180deg, #a77c3c, #5a4224);
+        outline: 2px solid #ffd700;
+        outline-offset: 2px;
+    }
+
+/* dymek z treścią podpowiedzi – nad oknami gry (.game-panel-overlay ma z-index 20) */
+.r2-hint-bubble {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    z-index: 30;
+    width: min(440px, calc(100% - 40px));
+    padding: 14px 42px 14px 18px;
+    border: 2px solid #d4af37;
+    border-left-width: 6px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #30251b, #17120e);
+    color: #ead8b5;
+    font-family: Georgia, serif;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.35);
+    pointer-events: auto;
+    animation: r2-hint-pojaw 0.2s ease-out;
+}
+
+    .r2-hint-bubble strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #ffd700;
+        letter-spacing: 0.05em;
+    }
+
+    .r2-hint-bubble p {
+        margin: 0;
+        line-height: 1.45;
+    }
+
+.r2-hint-bubble-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    border: none;
+    background: none;
+    color: #e8c98d;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .r2-hint-bubble-close:hover {
+        color: #ffd700;
+    }
+
+@keyframes r2-hint-pojaw {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
 }

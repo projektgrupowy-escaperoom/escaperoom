@@ -4,12 +4,21 @@ import { useState } from 'react'
 import { useRoom2 } from './useRoom2'
 import { Room2Intro, Room2Scene } from './Room2Scene'
 import { Room2Panels } from './Room2Panels'
+import { HintBubble } from './HintSpot'
 
 export default function Room2({ chamber, setChamber, setFoundObjects,onNextRoom }) {
     const [activePanel, setActivePanel] = useState(null)
-    const room2 = useRoom2({ openPanel: setActivePanel, setFoundObjects })
+    // Treść otwartej podpowiedzi (null = dymek ukryty)
+    const [podpowiedz, setPodpowiedz] = useState(null)
+
+    const openPanel = (panel) => {
+        setPodpowiedz(null)
+        setActivePanel(panel)
+    }
+    const room2 = useRoom2({ openPanel, setFoundObjects })
 
     const closePanel = () => {
+        setPodpowiedz(null)
         setActivePanel(null)
         // Po położeniu serca i pióra na wadze zamknięcie komunikatu pokazuje ostatni obraz komnaty
         room2.poZamknieciuPanelu()
@@ -17,7 +26,7 @@ export default function Room2({ chamber, setChamber, setFoundObjects,onNextRoom 
 
     return (
         <>
-            {chamber === 'anubis' && <Room2Scene room2={room2} onNextRoom={onNextRoom} />}
+            {chamber === 'anubis' && <Room2Scene room2={room2} onNextRoom={onNextRoom} onHint={setPodpowiedz} />}
 
             {chamber === 'intro' && <Room2Intro onDalej={() => setChamber('anubis')} />}
 
@@ -28,10 +37,12 @@ export default function Room2({ chamber, setChamber, setFoundObjects,onNextRoom 
                             ×
                         </button>
 
-                        <Room2Panels activePanel={activePanel} closePanel={closePanel} room2={room2} />
+                        <Room2Panels activePanel={activePanel} closePanel={closePanel} room2={room2} onHint={setPodpowiedz} />
                     </div>
                 </div>
             )}
+
+            {chamber === 'anubis' && <HintBubble tekst={podpowiedz} onClose={() => setPodpowiedz(null)} />}
         </>
     )
 }
