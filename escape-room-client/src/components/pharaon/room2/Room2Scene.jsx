@@ -1,10 +1,27 @@
 // US 06: Rozwiązywanie zagadek pomieszczenie 2 -> widok komnaty Anubisa
-// Komponent zwraca fragment, bo style w room2.css opierają się na selektorze rodzeństwa (.game-anubis-room ~ ...)
+// Każdy klikalny element jest owinięty w HintSpot (złota ramka + przycisk "Podpowiedź?" na hover)
 import { OBRAZY, POCHODNIE, TEKSTY } from './data'
+import { HintSpot } from './HintSpot'
 import './room2.css'
 
-export function Room2Scene({ room2, onNextRoom }) {
-    const { bramaOtwarta, znalezionoPioro, punkty, kliknijNisze, kliknijSerce } = room2
+// Złote koła (przyciski przejść): pozycja [left %, top %]
+const KOLO_MAAT = [4, 58]
+const KOLO_SERCE = [94, 58]
+const KOLO_POKOJ3 = [63.5, 46]
+
+// Przycisk podpowiedzi po lewej, gdy element leży przy prawej krawędzi ekranu
+const strona = (x, w = 0) => (x + w > 75 ? 'left' : 'right')
+
+function ZloteKolo({ pozycja: [x, y], etykieta, onClick, hint, onHint }) {
+    return (
+        <HintSpot hint={hint} onHint={onHint} side={strona(x)} className="r2-hint-passage" style={{ left: `${x}%`, top: `${y}%` }}>
+            <button type="button" className="game-passage-button" aria-label={etykieta} onClick={onClick} />
+        </HintSpot>
+    )
+}
+
+export function Room2Scene({ room2, onNextRoom, onHint }) {
+    const { bramaOtwarta, znalezionoPioro, punkty, podpowiedzi, kliknijNisze, kliknijSerce } = room2
 
     return (
         <>
@@ -16,11 +33,12 @@ export function Room2Scene({ room2, onNextRoom }) {
 
             {bramaOtwarta ? (
                 // Przejście do pomieszczenia 3
-                <button
-                    type="button"
-                    className="game-passage-button game-room3-button"
-                    aria-label="Przejdź do kolejnej komnaty"
+                <ZloteKolo
+                    pozycja={KOLO_POKOJ3}
+                    etykieta="Przejdź do kolejnej komnaty"
                     onClick={onNextRoom}
+                    hint={podpowiedzi.przejscie}
+                    onHint={onHint}
                 />
             ) : (
                 <>
@@ -38,31 +56,34 @@ export function Room2Scene({ room2, onNextRoom }) {
                         </span>
                     ))}
 
-                    <button
-                        type="button"
-                        className="game-passage-button game-maat-button"
-                        aria-label="Ołtarz bogini Maat"
+                    <ZloteKolo
+                        pozycja={KOLO_MAAT}
+                        etykieta="Ołtarz bogini Maat"
                         onClick={kliknijNisze}
+                        hint={podpowiedzi.oltarz}
+                        onHint={onHint}
                     />
 
                     {znalezionoPioro && (
-                        <button
-                            type="button"
-                            className="game-passage-button game-heart-button"
-                            aria-label="Serce za kratą"
+                        <ZloteKolo
+                            pozycja={KOLO_SERCE}
+                            etykieta="Serce za kratą"
                             onClick={kliknijSerce}
+                            hint={podpowiedzi.serce}
+                            onHint={onHint}
                         />
                     )}
 
-                    {punkty.map(([nazwa, x, y, w, h, akcja], i) => (
-                        <button
+                    {punkty.map(([nazwa, x, y, w, h, akcja, podpowiedz], i) => (
+                        <HintSpot
                             key={i}
-                            type="button"
-                            className="game-c2-spot"
-                            aria-label={nazwa}
+                            hint={podpowiedz}
+                            onHint={onHint}
+                            side={strona(x, w)}
                             style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
-                            onClick={akcja}
-                        />
+                        >
+                            <button type="button" className="game-c2-spot" aria-label={nazwa} onClick={akcja} />
+                        </HintSpot>
                     ))}
                 </>
             )}

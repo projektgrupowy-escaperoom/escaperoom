@@ -1,6 +1,6 @@
 // US 06: Rozwiązywanie zagadek pomieszczenie 2 -> stan i logika zagadki w komnacie Anubisa
 import { useState } from 'react'
-import { BLOKI_START, KOLEJNOSC_MAAT, OBRAZY, POCHODNIE, PRZEDMIOTY, SYMBOLE, TEKSTY } from './data'
+import { BLOKI_START, KOLEJNOSC_MAAT, OBRAZY, PODPOWIEDZI, POCHODNIE, PRZEDMIOTY, SYMBOLE, TEKSTY } from './data'
 
 export function useRoom2({ openPanel, setFoundObjects }) {
     const [zbadanoNiszePierwszyRaz, setZbadanoNiszePierwszyRaz] = useState(false)
@@ -128,16 +128,35 @@ export function useRoom2({ openPanel, setFoundObjects }) {
         if (naWadze) setBramaOtwarta(true)
     }
 
-    // Klikalne miejsca: [nazwa, left %, top %, szerokość %, wysokość %, akcja]
+    // Podpowiedzi dobierane do aktualnego postępu w zagadce
+    const P = PODPOWIEDZI
+    const podpowiedzi = {
+        oltarz: znalezionoPioro ? P.oltarzPusty : P.oltarz,
+        blok: (i) => (i === 0 ? P.blokWcisniety : P.blok),
+        ankh: znalezionoPioro ? P.ankhWolny : P.ankhZablokowany,
+        dzban: !znalezionoPioro ? P.dzbanZablokowany : ankhWlozony ? P.dzbanWolny : P.dzbanZaWczesnie,
+        waga: naWadze ? P.wagaRownowaga : !mamPioro ? P.wagaBezPiora : !mamSerce ? P.wagaBezSerca : P.wagaGotowa,
+        serce: mamSerce || naWadze ? P.serceZabrane
+            : mamAnkh ? P.serceZAnkh
+            : !ankhWlozony ? P.serceBezAnkh
+            : mamNaczynie ? P.serceZDzbanem
+            : P.serceBezDzbana,
+        zamekAnkh: ankhWlozony ? P.zamekPelny : P.zamekPusty,
+        prawyOtwor: !ankhWlozony ? P.otworZamkniety : mamNaczynie ? P.serceZDzbanem : P.serceBezDzbana,
+        przejscie: P.przejscie,
+    }
+
+    // Klikalne miejsca: [nazwa, left %, top %, szerokość %, wysokość %, akcja, podpowiedź]
     const punkty = [
         ...POCHODNIE.map(({ symbol, obszar, plomien }) => [
             'Pochodnia',
             ...obszar,
             () => pokaz(plomien ? TEKSTY.pochodniaZapalona(symbol) : TEKSTY.pochodniaZgaszona(symbol)),
+            plomien ? P.pochodniaZapalona : P.pochodniaZgaszona,
         ]),
-        !mamAnkh && !ankhWlozony && ['Krzyż Ankh', 55, 67, 8, 10, zabierzAnkh],
-        !mamNaczynie && !mamSerce && !naWadze && ['Gliniany dzban', 36, 57, 5, 13, zabierzNaczynie],
-        ['Waga', 40, 45, 19, 22, kliknijWage],
+        !mamAnkh && !ankhWlozony && ['Krzyż Ankh', 55, 67, 8, 10, zabierzAnkh, podpowiedzi.ankh],
+        !mamNaczynie && !mamSerce && !naWadze && ['Gliniany dzban', 36, 57, 5, 13, zabierzNaczynie, podpowiedzi.dzban],
+        ['Waga', 40, 45, 19, 22, kliknijWage, podpowiedzi.waga],
     ].filter(Boolean)
 
     return {
@@ -147,6 +166,7 @@ export function useRoom2({ openPanel, setFoundObjects }) {
         komunikat,
         znalezionoPioro,
         punkty,
+        podpowiedzi,
         kliknijNisze,
         kliknijSerce,
         kliknijZamekAnkh,

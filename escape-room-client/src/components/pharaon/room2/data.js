@@ -77,3 +77,42 @@ export const TEKSTY = {
     wagaBezSerca: 'Masz już Pióro Prawdy, ale na drugiej szali brakuje czegoś, co zostanie z nim zważone.',
     final: 'Delikatnie kładziesz serce i pióro na szalach wagi. Przez chwilę z przerażeniem obserwujesz, jak waga niepewnie się kołysze. Raz cięższe wydaje się serce, za moment szala przechyla się na stronę pióra. Na szczęście po chwili obie szale powoli się wyrównują. Tym razem ci się udało! Drzwi powoli otwierają się, odsłaniając przejście do kolejnej komnaty.',
 }
+
+// Podpowiedzi pokazywane po kliknięciu przycisku "Podpowiedź?" przy klikalnych elementach (wybór zależy od postępu – patrz useRoom2.js)
+export const PODPOWIEDZI = {
+    // Ołtarz Maat i bloki
+    oltarz: 'Symbole na blokach widziałeś już za pochodniami. Ułóż je w kolejności od lewej do prawej, pomijając te za zgaszonymi pochodniami.',
+    oltarzPusty: 'Ołtarz oddał już Pióro Prawdy. Nie ma tu nic więcej do zrobienia.',
+    blokWcisniety: 'Wciśnięty Skarabeusz to pierwszy symbol sekwencji. Pozostałe bloki ustaw według kolejnych płonących pochodni.',
+    blok: 'Klikaj blok, aby zmieniać jego symbol. Liczą się tylko symbole za zapalonymi pochodniami, czytane od lewej do prawej.',
+
+    // Pochodnie
+    pochodniaZapalona: 'Płonąca pochodnia wskazuje prawdziwy symbol. Zapamiętaj go i jego miejsce w kolejności od lewej.',
+    pochodniaZgaszona: 'Zgaszona pochodnia to fałszywy trop. Ten symbol pomiń.',
+
+    // Krzyż Ankh i dzban
+    ankhZablokowany: 'Krzyż nie ruszy się, dopóki nie zdobędziesz Pióra Prawdy z ołtarza Maat.',
+    ankhWolny: 'Zabierz krzyż Ankh. Jego kształt pasuje do zamka przy sercu za kratą.',
+    dzbanZablokowany: 'Dzban nie ruszy się, dopóki nie zdobędziesz Pióra Prawdy z ołtarza Maat.',
+    dzbanZaWczesnie: 'Dzban przyda się później. Najpierw włóż krzyż Ankh do zamka przy sercu.',
+    dzbanWolny: 'Zabierz dzban. Jego ciężka zawartość może coś obciążyć.',
+
+    // Waga
+    wagaBezPiora: 'Na jedną szalę trzeba położyć Pióro Prawdy. Szukaj go w ołtarzu Maat (złote koło po lewej).',
+    wagaBezSerca: 'Pióro już masz. Brakuje serca – znajdziesz je za kratą (złote koło po prawej).',
+    wagaGotowa: 'Masz pióro i serce. Kliknij wagę, aby położyć je na szalach.',
+    wagaRownowaga: 'Szale są w równowadze. Zamknij okno i przejdź przez otwarte drzwi.',
+
+    // Serce za kratą
+    serceBezAnkh: 'Lewy zamek ma kształt krzyża Ankh. Znajdź taki krzyż w komnacie i wróć tutaj.',
+    serceZAnkh: 'Masz krzyż Ankh. Otwórz widok serca, a krzyż trafi do zamka.',
+    serceBezDzbana: 'Prawy otwór trzeba obciążyć czymś małym i ciężkim. Zajrzyj do glinianego dzbana.',
+    serceZDzbanem: 'Masz dzban z kulami. Wsyp je do prawego otworu, aby unieść kratę.',
+    serceZabrane: 'Serce jest już twoje. Połóż je razem z piórem na wadze.',
+    zamekPusty: 'Ten zamek otworzysz krzyżem Ankh, który znajdziesz w komnacie.',
+    zamekPelny: 'Krzyż już tkwi w zamku. Teraz zajmij się prawym otworem.',
+    otworZamkniety: 'Ten otwór otworzy się dopiero po włożeniu krzyża Ankh do lewego zamka.',
+
+    // Przejście do pomieszczenia 3
+    przejscie: 'Drzwi są otwarte. Kliknij złote koło, aby przejść do kolejnej komnaty.',
+}
