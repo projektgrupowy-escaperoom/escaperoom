@@ -1,0 +1,60 @@
+.ai-hint-panel {
+    margin: 0 18px 18px;
+    padding-top: 18px;
+    border-top: 1px solid #35414d;
+}
+
+.ai-hint-panel h2 {
+    margin: 0 0 12px;
+    color: #f0f2f5;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.ai-hint-select {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 8px;
+    background: #202a35;
+    border: 1px solid #3b4856;
+    border-radius: 4px;
+    color: #dce4ed;
+    font-size: 11px;
+}
+
+.ai-hint-intro {
+    color: #9eacba;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ai-hint-button {
+    width: 100%;
+    padding: 11px;
+    background: #922b2b;
+    border: 1px solid #a84242;
+    border-radius: 4px;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ai-hint-button:hover:not(:disabled) {
+    background: #b63838;
+}
+
+.ai-hint-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ai-hint-content {
+    margin-top: 12px;
+    padding: 11px;
+    background: #202a35;
+    border-left: 2px solid #d6a64f;
+    color: #d3dce5;
+    font-size: 11px;
+    line-height: 1.6;
+}

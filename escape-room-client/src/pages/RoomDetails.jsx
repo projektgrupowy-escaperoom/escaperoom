@@ -26,8 +26,9 @@ function RoomDetails() {
         event.preventDefault()
 
         const sessionId = crypto.randomUUID()
+        const gamePath = room.gamePath || `/game/${room.id}`
 
-        window.open(`/game/${room.id}?session=${sessionId}`, '_blank')
+        window.open(`${gamePath}?session=${sessionId}`, '_blank')
     }
 
     return (
@@ -80,9 +81,8 @@ function RoomDetails() {
                     </p>
 
                     <Link
-                        to={`/game/${room.id}`}
+                        to={room.gamePath || `/game/${room.id}`}
                         className="start-game-button"
-                        // EPIC 2 TASK 03: Utworzenie mechanizmu rozpoczynania gry -> utworzenie sesji przed przejściem do rozgrywki
                         onClick={startGame}
                     >
                         ZACZNIJ GRĘ <span>→</span>

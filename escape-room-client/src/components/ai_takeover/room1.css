@@ -1,0 +1,268 @@
+.ai-room1 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    overflow: hidden;
+    background: #080b10;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+}
+
+.ai-room1-scene {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #080b10;
+}
+
+.ai-room1-background {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    user-select: none;
+    pointer-events: none;
+}
+
+.ai-room1-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ai-hotspot {
+    position: absolute;
+    display: block;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ai-hotspot:hover,
+.ai-hotspot:focus-visible {
+    border-color: rgba(214, 166, 79, 0.75);
+    background: rgba(214, 166, 79, 0.08);
+    outline: none;
+}
+
+/* Pozycje hotspotów odnoszą się do grafiki pokoju 16:9. */
+.ai-hotspot-photo {
+    left: 3%;
+    top: 51%;
+    width: 11%;
+    height: 22%;
+}
+
+.ai-hotspot-bin {
+    left: 51%;
+    top: 86%;
+    width: 8%;
+    height: 12%;
+}
+
+.ai-hotspot-locker {
+    left: 48%;
+    top: 28%;
+    width: 14%;
+    height: 57%;
+}
+
+.ai-hotspot-terminal {
+    left: 13%;
+    top: 37%;
+    width: 22%;
+    height: 29%;
+}
+
+.ai-hotspot-panel {
+    left: 61%;
+    top: 20%;
+    width: 11%;
+    height: 31%;
+}
+
+.ai-hotspot-exit {
+    left: 75%;
+    top: 13%;
+    width: 22%;
+    height: 64%;
+}
+
+.ai-room1-sidebar {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    overflow-y: auto;
+    background: #151b23;
+    border-left: 1px solid #303a45;
+}
+
+.ai-room1-start {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.76);
+}
+
+.ai-room1-start-content {
+    width: min(390px, 100%);
+    padding: 32px;
+    box-sizing: border-box;
+    background: rgba(15, 20, 27, 0.98);
+    border: 1px solid #454d58;
+    border-radius: 7px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+}
+
+.ai-room1-start-content > p {
+    color: #c63b3b;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ai-room1-start-content h1 {
+    margin: 12px 0;
+    color: #f0f2f5;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.ai-room1-start-content span {
+    display: block;
+    margin-bottom: 22px;
+    color: #aab4c1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ai-room1-start-content button {
+    width: 100%;
+    padding: 12px;
+    background: #922b2b;
+    border: 1px solid #b94a4a;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ai-room1-start-content button:hover {
+    background: #b63838;
+}
+
+/* Komunikaty są wyświetlane na środku sceny. */
+.ai-room1-message-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.ai-room1-message {
+    width: min(520px, 100%);
+    padding: 28px;
+    box-sizing: border-box;
+    background: #111820;
+    border: 1px solid #596575;
+    border-radius: 6px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.75);
+}
+
+.ai-room1-message h2 {
+    margin: 9px 0 14px;
+    color: #f0f2f5;
+    font-size: 20px;
+}
+
+.ai-room1-message > p:not(.ai-puzzle-label) {
+    color: #b6c1cc;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.ai-room1-message button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: #303b48;
+    border: 1px solid #596575;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+
+.ai-room1-message button:hover {
+    background: #414e5d;
+}
+
+.ai-room1-complete {
+    margin: 18px;
+    padding: 12px;
+    background: rgba(57, 123, 80, 0.12);
+    border: 1px solid #397b50;
+    color: #8bd6a4;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.ai-card-overlay {
+    z-index: 60;
+}
+
+@media (max-width: 850px) {
+    .ai-room1 {
+        grid-template-columns: minmax(0, 1fr) 230px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ai-room1 {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .ai-room1-sidebar {
+        max-height: 230px;
+        border-top: 1px solid #303a45;
+        border-left: 0;
+    }
+
+    .ai-inventory {
+        padding: 10px;
+    }
+
+    .ai-inventory-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ai-inventory-slot {
+        min-height: 65px;
+    }
+
+    .ai-inventory-slot img {
+        height: 42px;
+    }
+
+    .ai-hint-panel {
+        margin: 0 10px 10px;
+    }
+}
