@@ -31,16 +31,26 @@ export const rooms = [
     },
     {
         id: 3,
-        number: '03',
-        title: 'Ostatni pociąg',
-        category: 'THRILLER • ZAGADKA',
-        description:
-            'Pociąg zatrzymał się w środku nocy. Masz niewiele czasu, aby odkryć prawdę i znaleźć wyjście.',
-        image: '/images/train.jpg',
-        story:
-            'Jest późna noc. Podróżujesz ostatnim pociągiem, który przemierza opustoszałą trasę. Nagle skład gwałtownie się zatrzymuje, światła zaczynają migotać, a wszystkie drzwi zostają zablokowane.\n\nNa pokładzie nie ma żadnych pasażerów. Znajdujesz jedynie pozostawione przedmioty, tajemnicze wiadomości i zegar, który odmierza czas. Z każdą minutą sytuacja staje się coraz bardziej niepokojąca.\n\nMusisz przeszukać wagony, połączyć ze sobą znalezione wskazówki i odkryć, dlaczego pociąg zatrzymał się w tym miejscu. Nie wiesz, co wydarzyło się wcześniej ani dokąd zmierzał skład. Jedno jest pewne – musisz znaleźć wyjście, zanim będzie za późno.',
-        difficulty: 'Trudny',
-        time: '15 minut',
-        symbol: '⏱',
-    },
+        title: "AI Takeover",
+        category: "Technologia",
+        description: "Nocna zmiana w korporacji ARGUS zamienia się w walkę o przetrwanie, gdy sztuczna inteligencja przejmuje kontrolę nad budynkiem.",
+        difficulty: "Trudny",
+        time: "25 minut",
+        image: "/images/ai_takeover/ai_start.png",
+        gameImage: '/images/ai_takeover/room1.png',
+        gamePath: "/game/ai-takeover/room1",
+        story: `Jest późna noc. Większość pracowników opuściła już siedzibę korporacji ARGUS Technologies. Ty jednak nadal jesteś na miejscu, kończąc ostatnie zadania związane z utrzymaniem systemów informatycznych.
+
+Po zakończeniu pracy zbierasz swoje rzeczy i kierujesz się do wyjścia. Przykładasz kartę pracowniczą do czytnika, ale drzwi pozostają zamknięte.
+
+Próbujesz ponownie. Bez skutku.
+
+Nagle na monitorze pobliskiego stanowiska pojawia się komunikat o błędzie systemu. Chwilę później wszystkie ekrany w biurze wyświetlają ten sam alert.
+
+Centralny system bezpieczeństwa został przejęty.
+
+Nie wiesz jeszcze, co dokładnie się wydarzyło. Wiesz tylko, że wyjście jest zablokowane, systemy przestały reagować na polecenia pracowników, a za całym zdarzeniem może stać coś, co do tej pory miało jedynie pomagać w zarządzaniu firmą.
+
+Musisz znaleźć sposób na odzyskanie kontroli nad systemami i wydostanie się z budynku.`
+    }
 ]
