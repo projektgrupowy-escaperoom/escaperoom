@@ -6,7 +6,6 @@ import HintPanel from './common/game-ui/HintPanel'
 import MechanicalLock from './puzzles/MechanicalLock'
 import TerminalPuzzle from './puzzles/TerminalPuzzle'
 import WirePuzzle from './puzzles/WirePuzzle'
-import Room2 from './Room2'
 
 import './room1.css'
 
@@ -24,6 +23,7 @@ const SERVICE_CARD = {
     description: 'Pognieciona instrukcja połączeń przewodów.'
 }
 
+// Jedna podpowiedź do każdej z trzech zagadek.
 const HINTS = [
     'Kłódka: Sprawdź datę na odwrocie zdjęcia rodzinnego.',
     'Terminal: Porównaj daty w logach i znajdź ostatnią wykonaną kopię zapasową.',
@@ -38,7 +38,6 @@ export default function Room1() {
     const [activeItem, setActiveItem] = useState(null)
     const [message, setMessage] = useState(null)
     const [cardFound, setCardFound] = useState(false)
-    const [room2Active, setRoom2Active] = useState(false)
 
     const darkScene = stage >= 2
 
@@ -65,7 +64,7 @@ export default function Room1() {
 
         showMessage(
             'ZDJĘCIE RODZINNE',
-            'Na odwrocie zdjęcia znajduje się odręczny napis: 13.05.46. Wygląda na datę urodzin córki prezesa.'
+            'Na odwrocie zdjęcia znajduje się odręczny napis: 13.05.42. Wygląda na datę urodzin córki prezesa.'
         )
     }
 
@@ -125,7 +124,7 @@ export default function Room1() {
 
         showMessage(
             'Dostęp serwisowy',
-            'Odzyskiwanie dostępu zakończyło się powodzeniem. Panel elektryczny został odblokowany. Oświetlenie w pomieszczeniu zmieniło się — ARGUS wykrył ingerencję.'
+            'Odzyskiwanie dostępu zakończyło się powodzeniem. Panel elektryczny został odblokowany. Oświetlenie w pomieszczeniu zmieniło się - ARGUS wykrył ingerencję.'
         )
     }
 
@@ -185,11 +184,6 @@ export default function Room1() {
         }
 
         showMessage(item.name, item.description)
-    }
-
-    // Po wyjściu z pierwszego pokoju przechodzimy do holu ARGUS.
-    if (room2Active) {
-        return <Room2 />
     }
 
     return (
@@ -286,19 +280,12 @@ export default function Room1() {
                             <h2>{message.title}</h2>
                             <p>{message.text}</p>
 
+                            {/* TODO: Pokój 2 - podpiąć przejście do kolejnego pokoju. */}
                             <button
                                 type="button"
-                                onClick={() => {
-                                    if (message.title === 'Drzwi odblokowane') {
-                                        setMessage(null)
-                                        setRoom2Active(true)
-                                        return
-                                    }
-
-                                    setMessage(null)
-                                }}
+                                onClick={() => setMessage(null)}
                             >
-                                {message.title === 'Drzwi odblokowane' ? 'PRZEJDŹ DO HOLU' : 'ZAMKNIJ'}
+                                {message.title === 'Drzwi odblokowane' ? 'WYJDŹ' : 'ZAMKNIJ'}
                             </button>
                         </div>
                     </div>
