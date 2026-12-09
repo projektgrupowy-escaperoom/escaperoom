@@ -8,12 +8,13 @@ function HintPanel({ hints = [] }) {
     const currentHint = hints[Math.min(level - 1, hints.length - 1)]
 
     function showNextHint() {
-        setLevel(current => Math.min(current + 1, Math.min(hints.length, 3)))
+        setLevel(current => Math.min(current + 1, hints.length))
     }
 
     return (
         <section className="ai-hint-panel">
             <h2>PODPOWIEDZI</h2>
+
             <p className="ai-hint-description">
                 Utknęło Cię w trakcie rozgrywki?
             </p>
@@ -28,11 +29,11 @@ function HintPanel({ hints = [] }) {
             <button
                 type="button"
                 onClick={showNextHint}
-                disabled={level >= Math.min(hints.length, 3)}
+                disabled={level >= hints.length || hints.length === 0}
             >
                 {level === 0
                     ? 'POKAŻ PODPOWIEDŹ'
-                    : level >= Math.min(hints.length, 3)
+                    : level >= hints.length
                         ? 'BRAK DALSZYCH PODPOWIEDZI'
                         : 'KOLEJNA PODPOWIEDŹ'}
             </button>
