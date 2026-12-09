@@ -6,6 +6,7 @@ import HintPanel from './common/game-ui/HintPanel'
 import MechanicalLock from './puzzles/MechanicalLock'
 import TerminalPuzzle from './puzzles/TerminalPuzzle'
 import WirePuzzle from './puzzles/WirePuzzle'
+import Room2 from './Room2'
 
 import './room1.css'
 
@@ -23,7 +24,6 @@ const SERVICE_CARD = {
     description: 'Pognieciona instrukcja połączeń przewodów.'
 }
 
-// Jedna podpowiedź do każdej z trzech zagadek.
 const HINTS = [
     'Kłódka: Sprawdź datę na odwrocie zdjęcia rodzinnego.',
     'Terminal: Porównaj daty w logach i znajdź ostatnią wykonaną kopię zapasową.',
@@ -38,6 +38,7 @@ export default function Room1() {
     const [activeItem, setActiveItem] = useState(null)
     const [message, setMessage] = useState(null)
     const [cardFound, setCardFound] = useState(false)
+    const [room2Active, setRoom2Active] = useState(false)
 
     const darkScene = stage >= 2
 
@@ -186,6 +187,11 @@ export default function Room1() {
         showMessage(item.name, item.description)
     }
 
+    // Po wyjściu z pierwszego pokoju przechodzimy do holu ARGUS.
+    if (room2Active) {
+        return <Room2 />
+    }
+
     return (
         <main className={`ai-room1 ${darkScene ? 'ai-room1--dark' : ''}`}>
             <section className="ai-room1-scene">
@@ -280,12 +286,19 @@ export default function Room1() {
                             <h2>{message.title}</h2>
                             <p>{message.text}</p>
 
-                            {/* TODO: Pokój 2 - podpiąć przejście do kolejnego pokoju. */}
                             <button
                                 type="button"
-                                onClick={() => setMessage(null)}
+                                onClick={() => {
+                                    if (message.title === 'Drzwi odblokowane') {
+                                        setMessage(null)
+                                        setRoom2Active(true)
+                                        return
+                                    }
+
+                                    setMessage(null)
+                                }}
                             >
-                                {message.title === 'Drzwi odblokowane' ? 'WYJDŹ' : 'ZAMKNIJ'}
+                                {message.title === 'Drzwi odblokowane' ? 'PRZEJDŹ DO HOLU' : 'ZAMKNIJ'}
                             </button>
                         </div>
                     </div>

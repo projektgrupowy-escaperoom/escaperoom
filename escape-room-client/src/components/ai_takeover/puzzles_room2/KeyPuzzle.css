@@ -1,0 +1,324 @@
+
+.key-puzzle-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+.key-puzzle-window {
+    position: relative;
+    width: min(520px, 100%);
+    padding: 30px;
+    border: 1px solid rgba(255, 45, 45, 0.55);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #191010, #080808);
+    color: #eee;
+    box-shadow: 0 0 35px rgba(255, 0, 0, 0.2);
+    text-align: center;
+}
+
+.key-puzzle-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+    .key-puzzle-close:hover {
+        color: #ff4545;
+    }
+
+.key-puzzle-label {
+    margin: 0 0 8px;
+    color: #ff5555;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.key-puzzle-window h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.key-puzzle-description {
+    margin: 0 auto 24px;
+    max-width: 390px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.key-puzzle-glass {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border: 2px solid rgba(180, 210, 220, 0.5);
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(160, 210, 230, 0.12), transparent 50%), linear-gradient(315deg, rgba(255, 255, 255, 0.08), transparent 55%), rgba(80, 110, 120, 0.12);
+    box-shadow: inset 0 0 30px rgba(180, 220, 255, 0.08), 0 0 15px rgba(180, 220, 255, 0.08);
+    transition: background 250ms ease;
+}
+
+    .key-puzzle-glass::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient( 115deg, transparent 35%, rgba(255, 255, 255, 0.12) 48%, transparent 60% );
+        pointer-events: none;
+    }
+
+.key-puzzle-key {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 120px;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 8px rgba(255, 190, 50, 0.45));
+}
+
+    .key-puzzle-key svg {
+        display: block;
+        width: 100%;
+        fill: #d9ad45;
+        stroke: #f5d477;
+        stroke-width: 2;
+    }
+
+.key-puzzle-cracks {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.crack-lines {
+    fill: none;
+    stroke: rgba(235, 250, 255, 0.95);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+    animation: crack-appear 250ms ease-out;
+}
+
+.crack-stage-two {
+    stroke-width: 1.5;
+}
+
+@keyframes crack-appear {
+    from {
+        opacity: 0;
+        stroke-dasharray: 250;
+        stroke-dashoffset: 250;
+    }
+
+    to {
+        opacity: 1;
+        stroke-dasharray: 250;
+        stroke-dashoffset: 0;
+    }
+}
+
+.glass-stage-1 {
+    animation: glass-hit 180ms ease;
+}
+
+.glass-stage-2 {
+    animation: glass-hit 180ms ease;
+    background-color: rgba(180, 30, 30, 0.08);
+}
+
+@keyframes glass-hit {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.key-puzzle-broken {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, transparent 48%, rgba(220, 240, 255, 0.18) 49%, transparent 51%), linear-gradient(-35deg, transparent 48%, rgba(220, 240, 255, 0.18) 49%, transparent 51%), rgba(100, 120, 130, 0.1);
+    animation: glass-break 400ms ease-out;
+}
+
+    .key-puzzle-broken span {
+        position: absolute;
+        bottom: 18px;
+        color: #ff6969;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+.key-puzzle-key-found {
+    animation: key-reveal 500ms ease-out;
+}
+
+@keyframes glass-break {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes key-reveal {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -30%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.key-puzzle-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.key-puzzle-progress-bar {
+    flex: 1;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #333;
+}
+
+    .key-puzzle-progress-bar div {
+        height: 100%;
+        background: #e33b3b;
+        box-shadow: 0 0 8px #e33b3b;
+        transition: width 250ms ease;
+    }
+
+.key-puzzle-hit-button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e33b3b;
+    border-radius: 4px;
+    background: rgba(180, 20, 20, 0.18);
+    color: #ff6666;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+    .key-puzzle-hit-button:hover {
+        background: rgba(210, 30, 30, 0.35);
+        box-shadow: 0 0 15px rgba(255, 30, 30, 0.25);
+    }
+
+.key-puzzle-success {
+    margin: 0;
+    color: #ff6969;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.ai-room2-message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.ai-room2-message {
+    width: min(420px, 100%);
+    padding: 28px;
+    border: 1px solid rgba(255, 55, 55, 0.6);
+    border-radius: 6px;
+    background: #130b0b;
+    color: #eee;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
+}
+
+.ai-room2-message-label {
+    color: #ff5555;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.ai-room2-message h2 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.ai-room2-message p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.ai-room2-message button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: 1px solid #e33b3b;
+    background: transparent;
+    color: #ff6666;
+    cursor: pointer;
+}
+
+    .ai-room2-message button:hover {
+        background: rgba(220, 30, 30, 0.2);
+    }
+
+.ai-room2-hotspot-locker {
+    position: absolute;
+    z-index: 10;
+    cursor: pointer;
+}

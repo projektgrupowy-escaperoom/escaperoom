@@ -1,0 +1,371 @@
+
+.employee-access-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(5px);
+}
+
+.employee-access-window {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid rgba(255, 45, 45, 0.6);
+    border-radius: 7px;
+    background: linear-gradient(145deg, #191010, #080808);
+    color: #eee;
+    box-shadow: 0 0 35px rgba(255, 0, 0, 0.2);
+}
+
+.employee-access-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+    .employee-access-close:hover {
+        color: #ff4545;
+    }
+
+.employee-access-label {
+    margin: 0 0 10px;
+    color: #ff5555;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.employee-access-window h2 {
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: 22px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.employee-access-description {
+    margin-bottom: 20px;
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+}
+
+.employee-access-user-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.employee-access-user {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    border: 1px solid #414b56;
+    border-radius: 4px;
+    background: #202a35;
+    color: #aebdcb;
+    text-align: left;
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+    .employee-access-user:hover {
+        border-color: #e33b3b;
+        background: #2a2529;
+        box-shadow: 0 0 12px rgba(255, 30, 30, 0.15);
+    }
+
+.employee-user-name {
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.employee-access-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid #414b56;
+    background: #202a35;
+    text-align: center;
+}
+
+    .employee-access-selected span {
+        color: #9aa8b7;
+        font-size: 11px;
+    }
+
+    .employee-access-selected strong {
+        color: #fff;
+        font-size: 18px;
+    }
+
+.employee-access-input-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.employee-access-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #414b56;
+    border-radius: 4px;
+    outline: none;
+    background: #101820;
+    color: #fff;
+    font-size: 15px;
+}
+
+    .employee-access-input:focus {
+        border-color: #e33b3b;
+        box-shadow: 0 0 10px rgba(255, 30, 30, 0.15);
+    }
+
+.employee-access-profile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+    .employee-access-profile > div {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 13px;
+        border: 1px solid #414b56;
+        background: #202a35;
+    }
+
+    .employee-access-profile span {
+        color: #9aa8b7;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .employee-access-profile strong {
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .employee-access-profile .employee-status-revoked {
+        color: #ff5555;
+    }
+
+.employee-access-section-title {
+    margin: 22px 0 12px;
+    color: #ff6666;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.employee-access-instructions {
+    padding: 16px;
+    border: 1px solid rgba(255, 65, 65, 0.3);
+    background: rgba(100, 15, 15, 0.12);
+    color: #c5c5c5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+    .employee-access-instructions p {
+        margin-top: 0;
+    }
+
+    .employee-access-instructions ol {
+        padding-left: 22px;
+    }
+
+    .employee-access-instructions li {
+        margin-bottom: 6px;
+    }
+
+.employee-access-level-info {
+    margin-bottom: 0;
+    color: #ff7777;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.employee-access-permissions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.employee-access-permission {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid #414b56;
+    background: #202a35;
+}
+
+    .employee-access-permission > strong {
+        color: #dce4ed;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+.employee-permission-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .employee-permission-controls button {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #a52c35;
+        border-radius: 3px;
+        background: #301619;
+        color: #ff7777;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+        .employee-permission-controls button:hover:not(:disabled) {
+            background: #632329;
+        }
+
+        .employee-permission-controls button:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+    .employee-permission-controls span {
+        min-width: 15px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+.employee-access-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    padding: 12px;
+    border-top: 1px solid #414b56;
+    border-bottom: 1px solid #414b56;
+    color: #aaa;
+    font-size: 12px;
+}
+
+    .employee-access-total strong {
+        color: #fff;
+    }
+
+.employee-access-error {
+    margin: 15px 0;
+    color: #ff5555;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.employee-access-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #e33b3b;
+    border-radius: 4px;
+    background: rgba(180, 20, 20, 0.2);
+    color: #ff6666;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+    .employee-access-button:hover {
+        background: rgba(210, 30, 30, 0.4);
+        box-shadow: 0 0 15px rgba(255, 30, 30, 0.25);
+    }
+
+.employee-access-back {
+    display: block;
+    margin: 15px auto 0;
+    border: none;
+    background: transparent;
+    color: #8d9baa;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+    .employee-access-back:hover {
+        color: #fff;
+    }
+
+.employee-access-success-title {
+    color: #64d58a !important;
+}
+
+.employee-access-success {
+    padding: 20px;
+    border: 1px solid rgba(80, 200, 120, 0.4);
+    background: rgba(30, 100, 55, 0.12);
+}
+
+    .employee-access-success p {
+        margin: 8px 0;
+        color: #80e6a0;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+.employee-access-success-message {
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 550px) {
+    .employee-access-window {
+        padding: 25px 16px;
+    }
+
+    .employee-access-user-list,
+    .employee-access-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-access-permission {
+        padding: 10px;
+    }
+
+        .employee-access-permission > strong {
+            font-size: 10px;
+        }
+}
+.employee-access-input-label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
