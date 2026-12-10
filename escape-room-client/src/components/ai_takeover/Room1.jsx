@@ -30,7 +30,7 @@ const HINTS = [
     'Przewody: Poszukaj karty serwisanta. Zawiera schemat połączeń przewodów.'
 ]
 
-export default function Room1() {
+export default function Room1({ onGoToRoom2 }) {
     const [started, setStarted] = useState(false)
     const [stage, setStage] = useState(0)
     const [items, setItems] = useState([])
@@ -280,10 +280,13 @@ export default function Room1() {
                             <h2>{message.title}</h2>
                             <p>{message.text}</p>
 
-                            {/* TODO: Pokój 2 - podpiąć przejście do kolejnego pokoju. */}
                             <button
                                 type="button"
-                                onClick={() => setMessage(null)}
+                                onClick={() => {
+                                    setMessage(null)
+                                    // Po odblokowaniu drzwi przejście do pokoju 2 (jeśli trasa jest podpięta)
+                                    if (message.title === 'Drzwi odblokowane') onGoToRoom2?.()
+                                }}
                             >
                                 {message.title === 'Drzwi odblokowane' ? 'WYJDŹ' : 'ZAMKNIJ'}
                             </button>
