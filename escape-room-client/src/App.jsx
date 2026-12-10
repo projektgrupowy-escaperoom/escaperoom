@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Rooms from './pages/Rooms'
 import RoomDetails from './pages/RoomDetails'
@@ -13,14 +13,17 @@ import Pharaon from './components/pharaon'
 import LabRoom1 from './components/lab/room1'
 import LaboratoryGame from './components/lab/LaboratoryGame'
 
-// AI Takeover – pokój 1
+// AI Takeover – pokoje 1–3
 import Room1 from './components/ai_takeover/Room1'
+import AiRoom2 from './components/ai_takeover/Room2'
+import AiRoom3 from './components/ai_takeover/room3'
 
 import './App.css'
 
 
 function App() {
     const location = useLocation()
+    const navigate = useNavigate()
     const isAiTakeover = location.pathname.startsWith('/game/ai-takeover')
 
     const [gameInfo, setGameInfo] = useState(null)
@@ -160,7 +163,15 @@ function App() {
                 {/* AI Takeover – osobna trasa */}
                 <Route
                     path="/game/ai-takeover/room1"
-                    element={<Room1 />}
+                    element={<Room1 onGoToRoom2={() => navigate('/game/ai-takeover/room2')} />}
+                />
+                <Route
+                    path="/game/ai-takeover/room2"
+                    element={<AiRoom2 onGoToRoom3={() => navigate('/game/ai-takeover/room3')} />}
+                />
+                <Route
+                    path="/game/ai-takeover/room3"
+                    element={<AiRoom3 />}
                 />
 
                 <Route
