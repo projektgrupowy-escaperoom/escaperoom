@@ -101,17 +101,6 @@ function Game({ renderPharaon }) {
                                 ☷
                             </button>
 
-                            {/* TASK-05: Utworzenie widoku zagadki -> przycisk otwierania dziennika */}
-                            <button
-                                type="button"
-                                className="game-ui-button game-journal-button"
-                                title="Dziennik"
-                                aria-label="Otwórz dziennik"
-                                onClick={() => openPanel('journal')}
-                            >
-                                📜
-                            </button>
-
                             {/* TASK-05: Utworzenie widoku zagadki -> przycisk otwierania ekwipunku */}
                             <button
                                 type="button"
@@ -252,40 +241,6 @@ function Game({ renderPharaon }) {
                                             </>
                                         )}
 
-                                        {/* TASK-05: Utworzenie widoku zagadki -> zawartość dziennika */}
-                                        {activePanel === 'journal' && (
-                                            <>
-                                                <h2>Dziennik odkrywcy</h2>
-
-                                                <p>
-                                                    Znajdujesz się w starożytnej
-                                                    komnacie faraona.
-                                                </p>
-
-                                                <p>
-                                                    Przed Tobą znajduje się
-                                                    tajemniczy sarkofag.
-                                                </p>
-
-                                                <p>
-                                                    Ściany komnaty pokryte są
-                                                    hieroglifami.
-                                                </p>
-
-                                                <p>
-                                                    Po lewej stronie znajduje się
-                                                    przejście zabezpieczone kratą.
-                                                </p>
-
-                                                {foundObjects.includes('scroll') && (
-                                                    <p>
-                                                        Odnalazłeś stary zwój.
-                                                        Jego tajemnica czeka
-                                                        na rozwiązanie.
-                                                    </p>
-                                                )}
-                                            </>
-                                        )}
 
 
                                     </div>

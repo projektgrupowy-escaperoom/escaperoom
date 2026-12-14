@@ -89,17 +89,17 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
         }
 
-    .room1-scene .game-passage-button {
-        position: absolute;
-        left: 38%;
-        top: 39%;
-        width: 16px;
-        height: 16px;
-        border: 1px solid #fff1b8;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #fff6c9, #d4a23a 60%, #7a5514);
-        box-shadow: 0 0 10px #ffcd5a;
-        cursor: pointer;
-        pointer-events: auto;
-        z-index: 6;
+/* Z³ote podœwietlenie interaktywnych obiektów */
+.game-interactive-object {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, filter 0.16s ease;
+}
+
+    .game-interactive-object:hover,
+    .game-interactive-object:focus-visible {
+        border-color: rgba(255, 215, 0, 0.85);
+        background: rgba(255, 215, 0, 0.09);
+        box-shadow: 0 0 14px rgba(255, 215, 0, 0.48), inset 0 0 14px rgba(255, 215, 0, 0.12);
+        filter: brightness(1.12);
     }
