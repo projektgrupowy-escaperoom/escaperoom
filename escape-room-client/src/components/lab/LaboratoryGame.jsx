@@ -3,6 +3,7 @@ import { useState } from 'react'
 import LabRoom1 from './room1'
 import LabRoom2 from './room2'
 import LabRoom3 from './room3'
+import LabRoom4 from './room4'
 
 export default function LaboratoryGame() {
     const [pokoj, setPokoj] = useState(1)
@@ -26,6 +27,11 @@ export default function LaboratoryGame() {
                     onEnterNextRoom={() => setPokoj(4)}
                 />
             )}
+            
+            {pokoj === 4 && (
+                <LabRoom4 />
+            )}
+
         </>
     )
 }
